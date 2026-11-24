@@ -1,8 +1,8 @@
 cask "darniri" do
-  version "1.3.0"
-  sha256 "3f451e3e90f39383be509082b9edb51dd5643054c4f842c088372a56276bee09"
+  version "1.3.1"
+  sha256 "5d65d65ba6356a0afc862fbb3ed3748fe9e15bc29d765d14b5979d71db101ff5"
 
-  url "https://github.com/stearz/Darniri/releases/download/v1.3.0/Darniri-arm64.zip"
+  url "https://github.com/stearz/Darniri/releases/download/v1.3.1/Darniri-arm64.zip"
   name "Darniri"
   desc "Scrolling-column window manager"
   homepage "https://github.com/stearz/Darniri"
