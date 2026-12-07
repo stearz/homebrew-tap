@@ -1,0 +1,42 @@
+name: Sync oops-grep formula
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oops-grep-formula
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Check the latest stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/stearz/oops-grep/releases/latest | python3 .github/scripts/update-oops-grep.py
+      - name: Publish the updated formula
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- Formula/oops-grep.rb; then
+            exit 0
+          fi
+          ruby -c Formula/oops-grep.rb
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          version=$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Formula/oops-grep.rb)
+          git add -- Formula/oops-grep.rb
+          git commit -m "oops-grep ${version}"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
