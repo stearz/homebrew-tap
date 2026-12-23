@@ -1,0 +1,15 @@
+[darniri]
+repository = "stearz/Darniri"
+path = "Casks/darniri.rb"
+assets = ["Darniri-arm64.zip"]
+requires = ["Darniri-arm64.tar.gz"]
+
+[oops-grep]
+repository = "stearz/oops-grep"
+path = "Formula/oops-grep.rb"
+assets = [
+  "oops-grep-macos-arm64.tar.gz",
+  "oops-grep-macos-amd64.tar.gz",
+  "oops-grep-linux-arm64.tar.gz",
+  "oops-grep-linux-amd64.tar.gz",
+]
